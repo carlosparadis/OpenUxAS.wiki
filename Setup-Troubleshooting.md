@@ -1,14 +1,14 @@
-# meson dependencies
+# 1. meson dependencies
 
 Dependency libzmq found: NO
 
-# libczmq dependencies
+## 1.2 libczmq dependencies
 
 autoconf and automake 
 
-# autoconf and automake setup
+## 1.3 autoconf and automake setup
 
-## Attempt 1
+### 1.3.1 Attempt 1
 
  - https://superuser.com/questions/383580/how-to-install-autoconf-automake-and-related-tools-on-mac-os-x-from-source
 
@@ -23,7 +23,7 @@ zbeacon.c:278:5: error: implicit declaration of function 'zsocket_set_rcvtimeo' 
 
 Gave up this route.
 
-## Attempt 2:
+### 1.3.2 Attempt 2:
 
 http://macappstore.org/czmq/
 
