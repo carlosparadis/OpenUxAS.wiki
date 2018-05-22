@@ -60,3 +60,6 @@ Apparently sqlite3 ships by default without allowing this function to be used, w
 
  - https://stackoverflow.com/questions/28483072/sqlite3-cant-loading-extension
  - https://www.sqlite.org/cintro.html
+
+ - Default location for old sqlite3 is `/usr/local/bin`. The function sought should be located in the C API, which is available via the include folder `/usr/local/include`, but appears to be missing on the default installation.
+ - Attempting to use the brew sqlite3 refuses to replace the old one, and is placed instead at `/usr/local/opt/sqlite`. (currently being overwritten at ~/.bash_profile
