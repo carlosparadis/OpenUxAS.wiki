@@ -47,3 +47,9 @@ https://github.com/zeromq/cppzmq/blob/master/zmq.hpp
 http://zeromq.org/topics:cppzmq
 It may suffice to copy it to /usr/local/include/ or add it to the compiler include search path.
 ```
+
+1.4 Add zyre dependency:
+
+```
+brew install zyre
+```
