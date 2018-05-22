@@ -48,13 +48,13 @@ http://zeromq.org/topics:cppzmq
 It may suffice to copy it to /usr/local/include/ or add it to the compiler include search path.
 ```
 
-1.4 Add zyre dependency:
+## 1.4 Add zyre dependency:
 
 ```
 brew install zyre
 ```
 
-1.5 sqlite3_enable_load_extension
+## 1.5 sqlite3_enable_load_extension
 
 Apparently sqlite3 ships by default without allowing this function to be used, which in turn is needed in this project. No solution yet, some pointers:
 
