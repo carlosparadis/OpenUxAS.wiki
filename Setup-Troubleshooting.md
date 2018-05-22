@@ -53,3 +53,10 @@ It may suffice to copy it to /usr/local/include/ or add it to the compiler inclu
 ```
 brew install zyre
 ```
+
+1.5 sqlite3_enable_load_extension
+
+Apparently sqlite3 ships by default without allowing this function to be used, which in turn is needed in this project. No solution yet, some pointers:
+
+ - https://stackoverflow.com/questions/28483072/sqlite3-cant-loading-extension
+ - https://www.sqlite.org/cintro.html
