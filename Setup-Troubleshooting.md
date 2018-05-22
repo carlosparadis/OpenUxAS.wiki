@@ -33,3 +33,17 @@ Install homebrew and then do:
 brew install czmq
 ```
 Seems to address the dependency.
+
+## 1.3 Has header "zmq.hpp":
+
+Solves it:
+
+https://github.com/scanse/sweep-sdk/issues/113
+
+```
+ think brew does not ship the C++ bindings for ZeroMQ, only the low-level C library. If you want to check out the pub-sub example with ZeroMQ and Protobuf you have to install the C++ wrapper header yourself:
+
+https://github.com/zeromq/cppzmq/blob/master/zmq.hpp
+http://zeromq.org/topics:cppzmq
+It may suffice to copy it to /usr/local/include/ or add it to the compiler include search path.
+```
