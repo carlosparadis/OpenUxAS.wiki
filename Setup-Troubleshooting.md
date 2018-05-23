@@ -1,4 +1,4 @@
-# 0. Before trying the steps before:
+# 0. Before trying the steps for item 1:
 
 If you are on OS X, meson will fail to auto-install the dependencies because a SSL Certificate error, which will cause a spiral of trouble and effort to get things running.
 
