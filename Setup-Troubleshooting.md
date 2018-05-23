@@ -56,6 +56,14 @@ brew install zyre
 
 ## 1.5 sqlite3_enable_load_extension
 
+```
+Checking for function "sqlite3_enable_load_extension": NO
+
+Meson encountered an error in file meson.build, line 73, column 4:
+Subproject directory '3rd/sqlite3' does not exist and cannot be downloaded:
+No sqlite3.wrap found for '3rd/sqlite3'
+```
+
 Apparently sqlite3 ships by default without allowing this function to be used, which in turn is needed in this project. No solution yet, some pointers:
 
  - https://stackoverflow.com/questions/28483072/sqlite3-cant-loading-extension
@@ -63,3 +71,34 @@ Apparently sqlite3 ships by default without allowing this function to be used, w
 
  - Default location for old sqlite3 is `/usr/local/bin`. The function sought should be located in the C API, which is available via the include folder `/usr/local/include`, but appears to be missing on the default installation.
  - Attempting to use the brew sqlite3 refuses to replace the old one, and is placed instead at `/usr/local/opt/sqlite`. (currently being overwritten at ~/.bash_profile
+ - sqlite3.h located at `/usr/include`. Still unsure why the function error by maven, as the functions shows on line 5798 of the indicated file:
+
+```
+** CAPI3REF: Enable Or Disable Extension Loading
+** METHOD: sqlite3
+**
+** ^So as not to open security holes in older applications that are
+** unprepared to deal with [extension loading], and as a means of disabling
+** [extension loading] while evaluating user-entered SQL, the following API
+** is provided to turn the [sqlite3_load_extension()] mechanism on and off.
+**
+** ^Extension loading is off by default.
+** ^Call the sqlite3_enable_load_extension() routine with onoff==1
+** to turn extension loading on and call it with onoff==0 to turn
+** it back off again.
+**
+** ^This interface enables or disables both the C-API
+** [sqlite3_load_extension()] and the SQL function [load_extension()].
+** ^(Use [sqlite3_db_config](db,[SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION],..)
+** to enable or disable only the C-API.)^
+**
+** <b>Security warning:</b> It is recommended that extension loading
+** be disabled using the [SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION] method
+** rather than this interface, so the [load_extension()] SQL function
+** remains disabled. This will prevent SQL injections from giving attackers
+** access to extension loading capabilities.
+*/
+SQLITE_API int sqlite3_enable_load_extension(sqlite3 *db, int onoff);
+```
+
+Perhaps path?
