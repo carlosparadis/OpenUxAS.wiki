@@ -121,3 +121,11 @@ SQLITE_API int sqlite3_enable_load_extension(sqlite3 *db, int onoff);
 ```
 
 Perhaps path?
+
+# 2. Documentation Gen Troubleshooting
+
+## 2.1 Evince
+
+OS X needs `evince`, use:
+
+`brew install evince`
